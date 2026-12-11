@@ -1,0 +1,41 @@
+/*
+    Nordic Sky Tours – omat viimeistelyt.
+    Tämä tiedosto ladataan styles.css-tiedoston jälkeen.
+    Tänne voi lisätä omia pieniä ulkoasumuutoksia muuttamatta päätyylitiedostoa.
+*/
+
+/* Kun käyttäjä siirtyy sivulla alaspäin, navigaation tausta pysyy selkeänä. */
+.site-navbar {
+    backdrop-filter: blur(10px);
+}
+
+/* Korostetaan valittua korttia hiirellä tai näppäimistöllä liikuttaessa. */
+.flight-card:focus-within {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Näppäimistökäyttäjälle näkyvä kohdistuskehys linkeissä ja painikkeissa. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Käyttäjän käyttöjärjestelmän vähennetyn liikkeen asetus huomioidaan. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
